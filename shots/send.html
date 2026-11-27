@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Sending screenshots</title>
+<p id="s">Sending screenshots to App Store Connect…</p>
+<script>
+(async () => {
+  const names = ['01_list.png','02_add.png','03_home.png','04_edit.png','05_dark.png'];
+  const files = [];
+  for (const n of names) files.push({ name: n, blob: await (await fetch(n)).blob() });
+  window.opener.postMessage({ type: 'msl-shots', files }, 'https://appstoreconnect.apple.com');
+  document.getElementById('s').textContent = 'Sent. You can close this tab.';
+})();
+</script>
